@@ -254,6 +254,13 @@ int main() {
                 << std::setw(13) << speedup << "x\n";
         }
 
+        for (int f = 1; f < 5; ++f) {
+            if (checksums[f] != checksums[0]) {
+                std::cerr << "Correctness: FAILED for " << names[f] << "\n";
+                return 1;
+            }
+        }
+        std::cout << "Correctness: PASSED\n";
         std::cout << "Checksum: " << checksums[0] << "\n\n";
     }
 
