@@ -1,0 +1,25 @@
+name: CI
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile and test
+        run: |
+          mkdir -p build
+          g++ -O0 -std=c++17 -Wall -Wextra -Werror tests/test_unrolling.cpp -o build/tests
+          build/tests
+          g++ -O0 -std=c++17 -Wall -Wextra -Werror unrolling.cpp -o build/benchmark
+          build/benchmark | tee build/results.txt
+          test "$(grep -c 'Correctness: PASSED' build/results.txt)" -eq 3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: loop-unrolling-results
+          path: build/results.txt

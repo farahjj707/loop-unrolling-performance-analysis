@@ -67,3 +67,16 @@ Run the generated executable:
 ## Academic Project
 
 Developed as part of the Computer Architecture II course. The reported performance measurements are specific to the experimental hardware and compiler configuration.
+
+## Benchmark visualization
+
+![Recorded loop unrolling speedup](docs/performance.svg)
+
+## Automated verification
+
+Run the boundary and remainder tests (including sizes smaller than the unroll factor):
+```sh
+g++ -O0 -std=c++17 -Wall -Wextra tests/test_unrolling.cpp -o test_unrolling
+./test_unrolling
+```
+The benchmark now checks all checksums against the baseline. The CI workflow builds, tests, runs the benchmark, and publishes the measured output as a downloadable workflow artifact. CI timings vary by runner.
